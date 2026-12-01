@@ -9,19 +9,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-outer: #161922;
-      --bg-panel: #1f2430;
-      --paper: #fcf9f2;
-      --paper-alt: #f5efe2;
-      --ink: #1f242d;
-      --ink-muted: #555e6d;
-      --indigo: #182b4d;
-      --indigo-soft: #264170;
-      --saffron: #c86428;
-      --gold: #b88c38;
-      --border: #dfd5c3;
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      --radius: 14px;
+      --bg-stage: #121722;
+      --paper: #fbf6eb;
+      --paper-shade: #f2e8d5;
+      --ink: #1e2430;
+      --ink-muted: #596273;
+      --royal-indigo: #15284c;
+      --royal-indigo-2: #233f73;
+      --terracotta: #c85a24;
+      --gold: #c99a3e;
+      --gold-light: #f0cf88;
+      --border: #dfd1b8;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      --radius: 16px;
     }
 
     * {
@@ -32,7 +32,10 @@
       margin: 0;
       padding: 0;
       min-height: 100%;
-      background: radial-gradient(circle at top, #252c3d 0%, var(--bg-outer) 70%);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(201, 154, 62, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(200, 90, 36, 0.14) 0%, transparent 45%),
+        linear-gradient(180deg, #1b2232 0%, var(--bg-stage) 100%);
       color: #f4f6fa;
       font-family: 'Sarabun', sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -53,11 +56,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: rgba(31, 36, 48, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(24, 31, 46, 0.9);
+      border: 1px solid rgba(240, 207, 136, 0.25);
       border-radius: var(--radius);
       padding: 12px 18px;
       backdrop-filter: blur(8px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
     }
 
     .brand {
@@ -68,15 +72,15 @@
 
     .brand-title {
       font-family: 'Noto Serif Thai', serif;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 700;
-      color: #f9eed4;
+      color: var(--gold-light);
       margin: 0;
     }
 
     .brand-sub {
       font-size: 0.85rem;
-      color: #b7c0d1;
+      color: #c2cadb;
       margin: 0;
     }
 
@@ -89,20 +93,21 @@
 
     button.btn {
       appearance: none;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: #2a3242;
-      color: #f6f8fc;
+      border: 1px solid rgba(240, 207, 136, 0.28);
+      background: #232d42;
+      color: #f8fafc;
       font-family: 'Sarabun', sans-serif;
       font-size: 0.92rem;
       font-weight: 600;
       padding: 8px 14px;
       border-radius: 10px;
       cursor: pointer;
-      transition: background 0.18s ease, transform 0.12s ease, opacity 0.18s ease;
+      transition: background 0.18s ease, transform 0.12s ease, border-color 0.18s ease, opacity 0.18s ease;
     }
 
     button.btn:hover:not(:disabled) {
-      background: #364157;
+      background: #2e3b56;
+      border-color: var(--gold-light);
     }
 
     button.btn:active:not(:disabled) {
@@ -115,21 +120,21 @@
     }
 
     button.btn.primary {
-      background: var(--saffron);
-      border-color: var(--saffron);
+      background: linear-gradient(135deg, var(--terracotta) 0%, #a94515 100%);
+      border-color: var(--gold-light);
       color: #fff;
     }
 
     button.btn.primary:hover:not(:disabled) {
-      background: #b3551e;
+      filter: brightness(1.06);
     }
 
     .page-indicator {
-      min-width: 112px;
+      min-width: 116px;
       text-align: center;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.95rem;
-      color: #f6e7c6;
+      color: var(--gold-light);
       padding: 0 6px;
     }
 
@@ -142,26 +147,37 @@
     .book-page {
       width: 100%;
       max-width: 820px;
-      min-height: 540px;
-      background: linear-gradient(180deg, var(--paper) 0%, var(--paper-alt) 100%);
+      min-height: 560px;
+      background:
+        radial-gradient(circle at top right, rgba(201, 154, 62, 0.08) 0%, transparent 38%),
+        linear-gradient(180deg, var(--paper) 0%, var(--paper-shade) 100%);
       color: var(--ink);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      padding: 36px 40px;
+      box-shadow: var(--shadow), inset 0 0 0 1px rgba(201, 154, 62, 0.35);
+      border: 2px solid #d5c3a1;
+      padding: 36px 42px;
       position: relative;
       overflow: hidden;
-      animation: pageFade 0.24s ease;
+      animation: pageReveal 0.25s ease;
     }
 
-    @keyframes pageFade {
+    .book-page::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(201, 154, 62, 0.35);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    @keyframes pageReveal {
       from {
         opacity: 0;
-        transform: translateY(6px);
+        transform: translateY(7px) scale(0.995);
       }
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
       }
     }
 
@@ -169,29 +185,39 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1.5px solid #e3d8c4;
+      border-bottom: 1.5px solid rgba(201, 154, 62, 0.45);
       padding-bottom: 10px;
       margin-bottom: 24px;
       font-size: 0.88rem;
       color: var(--ink-muted);
+      position: relative;
+      z-index: 1;
     }
 
     .page-badge {
-      background: #efe5d1;
-      color: var(--indigo);
+      background: linear-gradient(135deg, var(--royal-indigo) 0%, var(--royal-indigo-2) 100%);
+      color: var(--gold-light);
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.82rem;
+      border: 1px solid rgba(240, 207, 136, 0.45);
     }
 
     .page-title {
       font-family: 'Noto Serif Thai', serif;
-      font-size: 1.65rem;
+      font-size: 1.68rem;
       line-height: 1.35;
-      color: var(--indigo);
+      color: var(--royal-indigo);
       margin: 0 0 18px;
       font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-body {
+      position: relative;
+      z-index: 1;
     }
 
     .page-body p {
@@ -202,20 +228,21 @@
     }
 
     .section-box {
-      background: rgba(255, 255, 255, 0.72);
-      border-left: 4px solid var(--saffron);
-      border-radius: 0 10px 10px 0;
-      padding: 14px 18px;
+      background: rgba(255, 252, 245, 0.86);
+      border-left: 4px solid var(--terracotta);
+      border-radius: 0 12px 12px 0;
+      padding: 15px 20px;
       margin: 18px 0;
-      border-top: 1px solid #eadfce;
-      border-right: 1px solid #eadfce;
-      border-bottom: 1px solid #eadfce;
+      border-top: 1px solid rgba(201, 154, 62, 0.35);
+      border-right: 1px solid rgba(201, 154, 62, 0.35);
+      border-bottom: 1px solid rgba(201, 154, 62, 0.35);
+      box-shadow: 0 4px 14px rgba(21, 40, 76, 0.05);
     }
 
     .section-box h3 {
       margin: 0 0 8px;
-      font-size: 1rem;
-      color: var(--indigo);
+      font-size: 1.02rem;
+      color: var(--royal-indigo);
       font-weight: 700;
     }
 
@@ -226,13 +253,13 @@
 
     .section-box li {
       margin-bottom: 6px;
-      line-height: 1.7;
+      line-height: 1.72;
     }
 
     .ref-note {
       margin-top: 20px;
       padding-top: 12px;
-      border-top: 1px dashed #d3c5ad;
+      border-top: 1px dashed #c8b695;
       font-size: 0.9rem;
       color: var(--ink-muted);
     }
@@ -240,18 +267,23 @@
     .page-footer {
       margin-top: 28px;
       padding-top: 12px;
-      border-top: 1px solid #e5dac7;
+      border-top: 1px solid rgba(201, 154, 62, 0.4);
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 0.86rem;
       color: var(--ink-muted);
+      position: relative;
+      z-index: 1;
     }
 
-    /* Cover styling */
+    /* Royal Cover Styling */
     .cover {
       text-align: center;
-      background: linear-gradient(155deg, #162746 0%, #223b68 55%, #16233b 100%);
+      background:
+        radial-gradient(circle at 50% 18%, rgba(240, 207, 136, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 50% 85%, rgba(200, 90, 36, 0.24) 0%, transparent 52%),
+        linear-gradient(155deg, #11203d 0%, #1c3461 52%, #101b33 100%);
       color: #fdf8ec;
       border: 2px solid var(--gold);
       display: flex;
@@ -259,48 +291,98 @@
       justify-content: space-between;
     }
 
+    .cover::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1.5px solid rgba(240, 207, 136, 0.45);
+      border-radius: 11px;
+      pointer-events: none;
+    }
+
+    .cover .mandala {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(240, 207, 136, 0.1);
+      box-shadow: 0 0 24px rgba(240, 207, 136, 0.2);
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover .mandala-inner {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px dashed var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Noto Serif Thai', serif;
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
     .cover .kicker {
       letter-spacing: 0.08em;
       font-size: 0.92rem;
-      color: #f3d28b;
+      color: var(--gold-light);
       font-weight: 600;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
     }
 
     .cover h1 {
       font-family: 'Noto Serif Thai', serif;
-      font-size: 2rem;
+      font-size: 2.05rem;
       line-height: 1.35;
       margin: 0 0 12px;
       color: #ffffff;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.35);
+      position: relative;
+      z-index: 1;
     }
 
     .cover .subtitle {
       font-size: 1.15rem;
-      color: #f4dfb2;
+      color: #f6e3b8;
       margin: 0 0 24px;
+      position: relative;
+      z-index: 1;
     }
 
     .cover-card {
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(243, 210, 139, 0.35);
+      border: 1px solid rgba(240, 207, 136, 0.42);
       border-radius: 12px;
-      padding: 18px 20px;
+      padding: 18px 22px;
       text-align: left;
       max-width: 520px;
       margin: 0 auto;
       width: 100%;
+      position: relative;
+      z-index: 1;
+      backdrop-filter: blur(4px);
     }
 
     .cover-card h3 {
       margin: 0 0 10px;
-      font-size: 1rem;
-      color: #f7dc9e;
+      font-size: 1.02rem;
+      color: var(--gold-light);
       text-align: center;
+      border-bottom: 1px solid rgba(240, 207, 136, 0.25);
+      padding-bottom: 8px;
     }
 
     .cover-card p {
-      margin: 5px 0;
+      margin: 6px 0;
       font-size: 0.98rem;
       line-height: 1.65;
       text-align: left;
@@ -308,18 +390,22 @@
 
     .cover-meta {
       margin-top: 22px;
-      font-size: 0.95rem;
-      line-height: 1.7;
-      color: #e8eef9;
+      font-size: 0.96rem;
+      line-height: 1.75;
+      color: #edf2fc;
+      position: relative;
+      z-index: 1;
     }
 
-    /* TOC styling */
+    /* TOC Styling */
     .toc-list {
       list-style: none;
       padding: 0;
       margin: 8px 0 0;
       display: grid;
       gap: 8px;
+      position: relative;
+      z-index: 1;
     }
 
     .toc-item {
@@ -327,12 +413,12 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      background: rgba(255, 255, 255, 0.75);
-      border: 1px solid #dfd3be;
+      background: rgba(255, 252, 245, 0.85);
+      border: 1px solid rgba(201, 154, 62, 0.4);
       border-radius: 10px;
       padding: 10px 14px;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
       text-align: left;
       width: 100%;
       font-family: 'Sarabun', sans-serif;
@@ -340,8 +426,9 @@
     }
 
     .toc-item:hover {
-      background: #fff3dc;
-      border-color: var(--saffron);
+      background: #fff2d6;
+      border-color: var(--terracotta);
+      transform: translateX(2px);
     }
 
     .toc-label {
@@ -351,44 +438,45 @@
 
     .toc-pg {
       font-weight: 700;
-      color: var(--saffron);
+      color: var(--terracotta);
       white-space: nowrap;
       font-size: 0.92rem;
     }
 
     /* Bottom scrubber */
     .scrubber {
-      background: rgba(31, 36, 48, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(24, 31, 46, 0.9);
+      border: 1px solid rgba(240, 207, 136, 0.22);
       border-radius: var(--radius);
       padding: 12px 18px;
       display: flex;
       align-items: center;
       gap: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
     }
 
     .scrubber input[type="range"] {
       flex: 1;
-      accent-color: var(--saffron);
+      accent-color: var(--terracotta);
       cursor: pointer;
     }
 
     .scrubber span {
       font-size: 0.88rem;
-      color: #cbd3e3;
+      color: #d4dce9;
       white-space: nowrap;
     }
 
     @media (max-width: 640px) {
       .book-page {
         padding: 24px 18px;
-        min-height: 460px;
+        min-height: 480px;
       }
       .page-title {
-        font-size: 1.35rem;
+        font-size: 1.36rem;
       }
       .cover h1 {
-        font-size: 1.55rem;
+        font-size: 1.58rem;
       }
       .page-body p {
         text-align: left;
@@ -690,11 +778,12 @@
       bookPageEl.className = p.type === 'cover' ? 'book-page cover' : 'book-page';
       bookPageEl.style.animation = 'none';
       void bookPageEl.offsetWidth;
-      bookPageEl.style.animation = 'pageFade 0.24s ease';
+      bookPageEl.style.animation = 'pageReveal 0.25s ease';
 
       if (p.type === 'cover') {
         bookPageEl.innerHTML = `
           <div>
+            <div class="mandala"><div class="mandala-inner">๑</div></div>
             <div class="kicker">${p.kicker}</div>
             <h1>${p.title}</h1>
             <p class="subtitle">${p.subtitle}</p>
@@ -708,7 +797,7 @@
           <div class="cover-meta">
             <div>เสนอ <strong>${p.advisor}</strong></div>
             <div>${p.school}</div>
-            <div style="margin-top:8px; font-size:0.85rem; color:#d7e0f2;">หน้า ๑</div>
+            <div style="margin-top:8px; font-size:0.85rem; color:#f0cf88;">หน้า ๑</div>
           </div>
         `;
       } else if (p.type === 'toc') {
