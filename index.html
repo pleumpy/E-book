@@ -1,0 +1,1173 @@
+```html
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ประวัติศาสตร์อินเดีย: จากอารยธรรมลุ่มแม่น้ำสินธุสู่ประเทศอินเดียในปัจจุบัน</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --parchment: #FDF8F0;
+      --parchment-dark: #F3E9D8;
+      --terracotta: #C85A17;
+      --terracotta-dark: #9A3F0B;
+      --indigo: #1A233A;
+      --indigo-light: #2C3A5E;
+      --gold: #D4AF37;
+      --gold-light: #E8CF78;
+      --ink: #241E18;
+      --ink-muted: #5C5043;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: radial-gradient(circle at 50% 35%, #283350 0%, #141B2D 65%, #0B0F1A 100%);
+      color: var(--ink);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    /* Subtle ambient damask/geometric background pattern */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.06;
+      background-image: radial-gradient(#D4AF37 1px, transparent 1px), radial-gradient(#D4AF37 1px, #141B2D 1px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+      z-index: 0;
+    }
+
+    .font-serif-display {
+      font-family: 'Cormorant Garamond', 'Sarabun', serif;
+    }
+
+    /* Book Stage & 3D Perspective */
+    .stage-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
+      position: relative;
+      z-index: 10;
+      perspective: 2600px;
+    }
+
+    /* Book Container */
+    .book-viewport {
+      position: relative;
+      width: 100%;
+      max-width: 1060px;
+      height: min(76vh, 690px);
+      min-height: 510px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .book {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Desktop Spread Alignment Shifts for Cover & Back Cover */
+    @media (min-width: 860px) {
+      .book.is-cover-closed {
+        transform: translateX(-25%);
+      }
+      .book.is-back-closed {
+        transform: translateX(25%);
+      }
+    }
+
+    /* Hardcover Backing Board */
+    .book-board {
+      position: absolute;
+      top: -8px;
+      bottom: -8px;
+      width: calc(50% + 8px);
+      background: linear-gradient(145deg, #1E2842 0%, #111727 100%);
+      border: 2px solid #8C6D1F;
+      border-radius: 6px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65), inset 0 0 20px rgba(212, 175, 55, 0.15);
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+    .book-board-left {
+      left: -8px;
+      border-right: none;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+    .book-board-right {
+      right: -8px;
+      border-left: none;
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+    .book.is-cover-closed .book-board-left {
+      opacity: 0;
+    }
+    .book.is-back-closed .book-board-right {
+      opacity: 0;
+    }
+
+    /* Paper Thickness Stack Edges */
+    .paper-stack-left, .paper-stack-right {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      width: 10px;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .paper-stack-left {
+      left: -5px;
+      background: repeating-linear-gradient(90deg, #E8DEC8 0px, #FDF8F0 1px, #D6C7AE 2px);
+      border-radius: 2px 0 0 2px;
+      box-shadow: -3px 0 8px rgba(0,0,0,0.3);
+    }
+    .paper-stack-right {
+      right: -5px;
+      background: repeating-linear-gradient(90deg, #D6C7AE 0px, #FDF8F0 1px, #E8DEC8 2px);
+      border-radius: 0 2px 2px 0;
+      box-shadow: 3px 0 8px rgba(0,0,0,0.3);
+    }
+    .book.is-cover-closed .paper-stack-left { opacity: 0; }
+    .book.is-back-closed .paper-stack-right { opacity: 0; }
+
+    /* Individual Sheet (Holds Front & Back Faces) */
+    .sheet {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.645, 0.045, 0.355, 1);
+      cursor: pointer;
+    }
+
+    .sheet.flipped {
+      transform: rotateY(-180deg);
+    }
+
+    /* Page Face (Front = Odd Page on Right, Back = Even Page on Left) */
+    .page-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background-color: var(--parchment);
+      background-image:
+        radial-gradient(ellipse at center, rgba(255,255,255,0.65) 0%, rgba(243,233,216,0.45) 100%),
+        repeating-linear-gradient(0deg, rgba(180,155,120,0.03) 0px, rgba(180,155,120,0.03) 1px, transparent 1px, transparent 4px);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px 26px 16px 26px;
+      border: 1px solid rgba(180, 148, 90, 0.35);
+    }
+
+    /* Right-hand page styling (Front of sheet) */
+    .page-front {
+      border-radius: 2px 10px 10px 2px;
+      box-shadow:
+        inset 18px 0 28px -14px rgba(26, 35, 58, 0.18),
+        inset -2px 0 6px rgba(212, 175, 55, 0.15),
+        4px 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Left-hand page styling (Back of sheet) */
+    .page-back {
+      transform: rotateY(180deg);
+      border-radius: 10px 2px 2px 10px;
+      box-shadow:
+        inset -18px 0 28px -14px rgba(26, 35, 58, 0.18),
+        inset 2px 0 6px rgba(212, 175, 55, 0.15),
+        -4px 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Dynamic Shadow Overlay during Page Turn */
+    .page-face::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.06) 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .sheet.flipping .page-face::after {
+      opacity: 1;
+    }
+
+    /* Subtle Page Curl Corner Hint */
+    .corner-hint {
+      position: absolute;
+      bottom: 0;
+      width: 34px;
+      height: 34px;
+      pointer-events: none;
+      opacity: 0.45;
+      transition: all 0.3s ease;
+    }
+    .page-front .corner-hint {
+      right: 0;
+      background: linear-gradient(315deg, rgba(212,175,55,0.28) 0%, rgba(253,248,240,0.9) 48%, transparent 52%);
+      border-top-left-radius: 8px;
+    }
+    .page-back .corner-hint {
+      left: 0;
+      background: linear-gradient(45deg, rgba(212,175,55,0.28) 0%, rgba(253,248,240,0.9) 48%, transparent 52%);
+      border-top-right-radius: 8px;
+    }
+    .sheet:hover .corner-hint {
+      width: 44px;
+      height: 44px;
+      opacity: 0.85;
+    }
+
+    /* Cover Design (Royal Indigo & Antique Gold) */
+    .cover-face {
+      background:
+        radial-gradient(circle at 50% 32%, #263356 0%, #1A233A 58%, #101626 100%);
+      color: #FDF8F0;
+      border: 2px solid var(--gold);
+      box-shadow:
+        inset 16px 0 24px -10px rgba(0, 0, 0, 0.6),
+        inset 0 0 0 6px #1A233A,
+        inset 0 0 0 7px rgba(212, 175, 55, 0.55),
+        8px 12px 30px rgba(0,0,0,0.5);
+      padding: 20px 24px;
+    }
+
+    /* Decorative Inner Frame for Content Pages */
+    .inner-frame {
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      padding: 14px 18px 10px 18px;
+      border-radius: 4px;
+    }
+
+    /* Corner SVG Ornaments */
+    .ornament-tl, .ornament-tr, .ornament-bl, .ornament-br {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+      color: var(--gold);
+      opacity: 0.8;
+    }
+    .ornament-tl { top: 3px; left: 3px; }
+    .ornament-tr { top: 3px; right: 3px; transform: scaleX(-1); }
+    .ornament-bl { bottom: 3px; left: 3px; transform: scaleY(-1); }
+    .ornament-br { bottom: 3px; right: 3px; transform: scale(-1, -1); }
+
+    /* Typography & Layout inside pages */
+    .chapter-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .chapter-title {
+      font-size: 1.25rem;
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--indigo);
+      margin: 2px 0 8px 0;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid rgba(212, 175, 55, 0.55);
+    }
+    .page-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 8px;
+      font-size: 0.855rem;
+      line-height: 1.55;
+      color: var(--ink);
+      overflow: hidden;
+    }
+    .page-body p {
+      margin: 0;
+      text-align: justify;
+      text-indent: 1.4em;
+    }
+    .page-body p.no-indent {
+      text-indent: 0;
+    }
+
+    /* Highlight / Callout Boxes */
+    .callout-card {
+      background: linear-gradient(135deg, rgba(200, 90, 23, 0.07) 0%, rgba(212, 175, 55, 0.11) 100%);
+      border-left: 3.5px solid var(--terracotta);
+      border-top: 1px solid rgba(212, 175, 55, 0.35);
+      border-right: 1px solid rgba(212, 175, 55, 0.35);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 0 6px 6px 0;
+      padding: 8px 12px;
+      margin-top: 2px;
+    }
+    .callout-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--terracotta-dark);
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .callout-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 0.8rem;
+      line-height: 1.42;
+      color: var(--ink);
+    }
+    .callout-list li {
+      margin-bottom: 2px;
+    }
+
+    /* Footer & Thai Page Number */
+    .page-footer {
+      margin-top: 6px;
+      padding-top: 5px;
+      border-top: 1px solid rgba(212, 175, 55, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+    .page-num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: rgba(26, 35, 58, 0.08);
+      color: var(--indigo);
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+
+    /* Interactive TOC Items */
+    .toc-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4.5px 8px;
+      border-radius: 5px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border-bottom: 1px dashed rgba(180, 148, 90, 0.35);
+      font-size: 0.82rem;
+    }
+    .toc-item:hover {
+      background: rgba(200, 90, 23, 0.12);
+      color: var(--terracotta-dark);
+      transform: translateX(3px);
+    }
+
+    /* Mobile Single-Page Responsive Mode */
+    @media (max-width: 859px) {
+      .book-viewport {
+        height: min(78vh, 640px);
+        min-height: 490px;
+        max-width: 460px;
+      }
+      .book-board, .paper-stack-left, .paper-stack-right {
+        display: none;
+      }
+      .sheet {
+        width: 100%;
+        left: 0;
+        right: 0;
+        transform-origin: center center;
+        transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      /* On mobile, we render single-page mode dynamically via JS class .mobile-single-mode */
+      .book.mobile-single-mode .sheet {
+        transform: none !important;
+        pointer-events: none;
+        opacity: 0;
+      }
+      .book.mobile-single-mode .sheet.mobile-active-sheet {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .book.mobile-single-mode .sheet.mobile-show-back .page-front {
+        display: none;
+      }
+      .book.mobile-single-mode .sheet.mobile-show-back .page-back {
+        transform: none;
+        display: flex;
+      }
+      .book.mobile-single-mode .sheet.mobile-show-front .page-back {
+        display: none;
+      }
+      .book.mobile-single-mode .sheet.mobile-show-front .page-front {
+        display: flex;
+      }
+      .page-face {
+        border-radius: 10px !important;
+        padding: 14px 16px 12px 16px;
+        box-shadow: 0 16px 36px rgba(0,0,0,0.45) !important;
+      }
+      .inner-frame {
+        padding: 10px 12px 8px 12px;
+      }
+      .chapter-title {
+        font-size: 1.1rem;
+      }
+      .page-body {
+        font-size: 0.81rem;
+        line-height: 1.48;
+        gap: 6px;
+      }
+      .callout-list {
+        font-size: 0.76rem;
+      }
+    }
+
+    /* Custom Range Slider */
+    input[type=range].gold-slider {
+      -webkit-appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type=range].gold-slider::-webkit-slider-runnable-track {
+      height: 5px;
+      background: rgba(212, 175, 55, 0.28);
+      border-radius: 999px;
+    }
+    input[type=range].gold-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 16px;
+      width: 16px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid #1A233A;
+      margin-top: -5.5px;
+      box-shadow: 0 0 8px rgba(212, 175, 55, 0.8);
+      transition: transform 0.15s ease;
+    }
+    input[type=range].gold-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    /* Spinning Mandala Subtle Animation on Cover */
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .mandala-spin {
+      animation: slowSpin 75s linear infinite;
+      transform-origin: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+
+  <!-- Top Header Bar -->
+  <header class="relative z-20 flex items-center justify-between px-4 sm:px-8 py-2.5 bg-[#111727]/90 border-b border-[#D4AF37]/30 backdrop-blur-md text-[#FDF8F0]">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-8 h-8 rounded-full border border-[#D4AF37] bg-[#1A233A] flex items-center justify-center shrink-0 shadow-inner">
+        <svg class="w-5 h-5 text-[#D4AF37]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="12" cy="12" r="9"/>
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>
+        </svg>
+      </div>
+      <div class="truncate">
+        <h1 class="text-sm sm:text-base font-bold text-[#E8CF78] truncate">ประวัติศาสตร์อินเดีย</h1>
+        <p class="text-[11px] text-slate-300 truncate hidden sm:block">จากอารยธรรมลุ่มแม่น้ำสินธุสู่ประเทศอินเดียในปัจจุบัน • โรงเรียนเวียงสระ</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <button onclick="goToPage(1)" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#1A233A] hover:bg-[#C85A17] text-[#FDF8F0] border border-[#D4AF37]/40 transition flex items-center gap-1.5" title="กลับหน้าปก">
+        <span>หน้าปก</span>
+      </button>
+      <button onclick="goToPage(3)" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#1A233A] hover:bg-[#C85A17] text-[#FDF8F0] border border-[#D4AF37]/40 transition flex items-center gap-1.5" title="ไปที่สารบัญ">
+        <svg class="w-3.5 h-3.5 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span>สารบัญ</span>
+      </button>
+      <button onclick="toggleFullscreen()" id="fsBtn" class="p-1.5 rounded-lg bg-[#1A233A] hover:bg-[#2C3A5E] text-[#E8CF78] border border-[#D4AF37]/40 transition" title="โหมดเต็มหน้าจอ">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main 3D Flipbook Stage -->
+  <main class="stage-wrapper" id="stageWrapper">
+    <div class="book-viewport">
+      <!-- Floating Side Navigation Arrows (Desktop) -->
+      <button onclick="prevPage()" id="sidePrevBtn" aria-label="หน้าก่อนหน้า" class="hidden md:flex absolute -left-5 lg:-left-12 z-30 w-10 h-10 rounded-full bg-[#1A233A]/90 hover:bg-[#C85A17] text-[#E8CF78] hover:text-white border border-[#D4AF37]/60 shadow-xl items-center justify-center transition transform hover:scale-110 disabled:opacity-30 disabled:pointer-events-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+
+      <div class="book is-cover-closed" id="flipbook">
+        <!-- Hardcover Boards & Paper Stack Edges -->
+        <div class="book-board book-board-left"></div>
+        <div class="book-board book-board-right"></div>
+        <div class="paper-stack-left"></div>
+        <div class="paper-stack-right"></div>
+
+        <!-- ==================== SHEET 1: Page 1 (Front) & Page 2 (Back) ==================== -->
+        <div class="sheet" data-sheet="0" style="z-index: 7;">
+          <!-- PAGE 1: COVER (หน้าปก) -->
+          <div class="page-face page-front cover-face" onclick="handleFaceClick(event, 'next')">
+            <div class="h-full border border-[#D4AF37]/60 rounded p-4 flex flex-col items-center justify-between text-center relative">
+              <!-- Top Decorative Arch & Mandala -->
+              <div class="w-full flex flex-col items-center">
+                <div class="text-[11px] tracking-[0.22em] text-[#E8CF78] uppercase font-semibold mb-1.5">E-BOOK ประวัติศาสตร์อารยธรรมโลก</div>
+                <div class="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center my-1">
+                  <svg class="w-full h-full text-[#D4AF37] mandala-spin" viewBox="0 0 120 120" fill="none">
+                    <circle cx="60" cy="60" r="56" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+                    <circle cx="60" cy="60" r="46" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="60" cy="60" r="32" stroke="#C85A17" stroke-width="2"/>
+                    <circle cx="60" cy="60" r="14" stroke="currentColor" stroke-width="1.5"/>
+                    <g stroke="currentColor" stroke-width="1">
+                      <path d="M60 4 L66 24 L60 18 L54 24 Z"/>
+                      <path d="M60 116 L66 96 L60 102 L54 96 Z"/>
+                      <path d="M4 60 L24 54 L18 60 L24 66 Z"/>
+                      <path d="M116 60 L96 54 L102 60 L96 66 Z"/>
+                      <path d="M20 20 L38 30 L30 30 L30 38 Z"/>
+                      <path d="M100 100 L82 90 L90 90 L90 82 Z"/>
+                      <path d="M100 20 L90 38 L90 30 L82 30 Z"/>
+                      <path d="M20 100 L30 82 L30 90 L38 90 Z"/>
+                    </g>
+                    <circle cx="60" cy="60" r="5" fill="#D4AF37"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Title Block -->
+              <div class="my-1 px-2">
+                <div class="inline-block px-3 py-0.5 rounded-full bg-[#C85A17]/30 border border-[#D4AF37]/50 text-[#E8CF78] text-xs mb-2">
+                  สารคดีเชิงประวัติศาสตร์และวัฒนธรรม
+                </div>
+                <h2```html
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ประวัติศาสตร์อินเดีย: จากอารยธรรมลุ่มแม่น้ำสินธุสู่ประเทศอินเดียในปัจจุบัน</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --parchment: #FDF8F0;
+      --parchment-dark: #F3E9D8;
+      --terracotta: #C85A17;
+      --terracotta-dark: #9A3F0B;
+      --indigo: #1A233A;
+      --indigo-light: #2C3A5E;
+      --gold: #D4AF37;
+      --gold-light: #E8CF78;
+      --ink: #241E18;
+      --ink-muted: #5C5043;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: radial-gradient(circle at 50% 35%, #283350 0%, #141B2D 65%, #0B0F1A 100%);
+      color: var(--ink);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    /* Subtle ambient damask/geometric background pattern */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.06;
+      background-image: radial-gradient(#D4AF37 1px, transparent 1px), radial-gradient(#D4AF37 1px, #141B2D 1px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+      z-index: 0;
+    }
+
+    .font-serif-display {
+      font-family: 'Cormorant Garamond', 'Sarabun', serif;
+    }
+
+    /* Book Stage & 3D Perspective */
+    .stage-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
+      position: relative;
+      z-index: 10;
+      perspective: 2600px;
+    }
+
+    /* Book Container */
+    .book-viewport {
+      position: relative;
+      width: 100%;
+      max-width: 1060px;
+      height: min(76vh, 690px);
+      min-height: 510px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .book {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Desktop Spread Alignment Shifts for Cover & Back Cover */
+    @media (min-width: 860px) {
+      .book.is-cover-closed {
+        transform: translateX(-25%);
+      }
+      .book.is-back-closed {
+        transform: translateX(25%);
+      }
+    }
+
+    /* Hardcover Backing Board */
+    .book-board {
+      position: absolute;
+      top: -8px;
+      bottom: -8px;
+      width: calc(50% + 8px);
+      background: linear-gradient(145deg, #1E2842 0%, #111727 100%);
+      border: 2px solid #8C6D1F;
+      border-radius: 6px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65), inset 0 0 20px rgba(212, 175, 55, 0.15);
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+    .book-board-left {
+      left: -8px;
+      border-right: none;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+    .book-board-right {
+      right: -8px;
+      border-left: none;
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+    .book.is-cover-closed .book-board-left {
+      opacity: 0;
+    }
+    .book.is-back-closed .book-board-right {
+      opacity: 0;
+    }
+
+    /* Paper Thickness Stack Edges */
+    .paper-stack-left, .paper-stack-right {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      width: 10px;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .paper-stack-left {
+      left: -5px;
+      background: repeating-linear-gradient(90deg, #E8DEC8 0px, #FDF8F0 1px, #D6C7AE 2px);
+      border-radius: 2px 0 0 2px;
+      box-shadow: -3px 0 8px rgba(0,0,0,0.3);
+    }
+    .paper-stack-right {
+      right: -5px;
+      background: repeating-linear-gradient(90deg, #D6C7AE 0px, #FDF8F0 1px, #E8DEC8 2px);
+      border-radius: 0 2px 2px 0;
+      box-shadow: 3px 0 8px rgba(0,0,0,0.3);
+    }
+    .book.is-cover-closed .paper-stack-left { opacity: 0; }
+    .book.is-back-closed .paper-stack-right { opacity: 0; }
+
+    /* Individual Sheet (Holds Front & Back Faces) */
+    .sheet {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.645, 0.045, 0.355, 1);
+      cursor: pointer;
+    }
+
+    .sheet.flipped {
+      transform: rotateY(-180deg);
+    }
+
+    /* Page Face (Front = Odd Page on Right, Back = Even Page on Left) */
+    .page-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background-color: var(--parchment);
+      background-image:
+        radial-gradient(ellipse at center, rgba(255,255,255,0.65) 0%, rgba(243,233,216,0.45) 100%),
+        repeating-linear-gradient(0deg, rgba(180,155,120,0.03) 0px, rgba(180,155,120,0.03) 1px, transparent 1px, transparent 4px);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px 26px 16px 26px;
+      border: 1px solid rgba(180, 148, 90, 0.35);
+    }
+
+    /* Right-hand page styling (Front of sheet) */
+    .page-front {
+      border-radius: 2px 10px 10px 2px;
+      box-shadow:
+        inset 18px 0 28px -14px rgba(26, 35, 58, 0.18),
+        inset -2px 0 6px rgba(212, 175, 55, 0.15),
+        4px 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Left-hand page styling (Back of sheet) */
+    .page-back {
+      transform: rotateY(180deg);
+      border-radius: 10px 2px 2px 10px;
+      box-shadow:
+        inset -18px 0 28px -14px rgba(26, 35, 58, 0.18),
+        inset 2px 0 6px rgba(212, 175, 55, 0.15),
+        -4px 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Dynamic Shadow Overlay during Page Turn */
+    .page-face::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.06) 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .sheet.flipping .page-face::after {
+      opacity: 1;
+    }
+
+    /* Subtle Page Curl Corner Hint */
+    .corner-hint {
+      position: absolute;
+      bottom: 0;
+      width: 34px;
+      height: 34px;
+      pointer-events: none;
+      opacity: 0.45;
+      transition: all 0.3s ease;
+    }
+    .page-front .corner-hint {
+      right: 0;
+      background: linear-gradient(315deg, rgba(212,175,55,0.28) 0%, rgba(253,248,240,0.9) 48%, transparent 52%);
+      border-top-left-radius: 8px;
+    }
+    .page-back .corner-hint {
+      left: 0;
+      background: linear-gradient(45deg, rgba(212,175,55,0.28) 0%, rgba(253,248,240,0.9) 48%, transparent 52%);
+      border-top-right-radius: 8px;
+    }
+    .sheet:hover .corner-hint {
+      width: 44px;
+      height: 44px;
+      opacity: 0.85;
+    }
+
+    /* Cover Design (Royal Indigo & Antique Gold) */
+    .cover-face {
+      background:
+        radial-gradient(circle at 50% 32%, #263356 0%, #1A233A 58%, #101626 100%);
+      color: #FDF8F0;
+      border: 2px solid var(--gold);
+      box-shadow:
+        inset 16px 0 24px -10px rgba(0, 0, 0, 0.6),
+        inset 0 0 0 6px #1A233A,
+        inset 0 0 0 7px rgba(212, 175, 55, 0.55),
+        8px 12px 30px rgba(0,0,0,0.5);
+      padding: 20px 24px;
+    }
+
+    /* Decorative Inner Frame for Content Pages */
+    .inner-frame {
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      padding: 14px 18px 10px 18px;
+      border-radius: 4px;
+    }
+
+    /* Corner SVG Ornaments */
+    .ornament-tl, .ornament-tr, .ornament-bl, .ornament-br {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+      color: var(--gold);
+      opacity: 0.8;
+    }
+    .ornament-tl { top: 3px; left: 3px; }
+    .ornament-tr { top: 3px; right: 3px; transform: scaleX(-1); }
+    .ornament-bl { bottom: 3px; left: 3px; transform: scaleY(-1); }
+    .ornament-br { bottom: 3px; right: 3px; transform: scale(-1, -1); }
+
+    /* Typography & Layout inside pages */
+    .chapter-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .chapter-title {
+      font-size: 1.25rem;
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--indigo);
+      margin: 2px 0 8px 0;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid rgba(212, 175, 55, 0.55);
+    }
+    .page-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 8px;
+      font-size: 0.855rem;
+      line-height: 1.55;
+      color: var(--ink);
+      overflow: hidden;
+    }
+    .page-body p {
+      margin: 0;
+      text-align: justify;
+      text-indent: 1.4em;
+    }
+    .page-body p.no-indent {
+      text-indent: 0;
+    }
+
+    /* Highlight / Callout Boxes */
+    .callout-card {
+      background: linear-gradient(135deg, rgba(200, 90, 23, 0.07) 0%, rgba(212, 175, 55, 0.11) 100%);
+      border-left: 3.5px solid var(--terracotta);
+      border-top: 1px solid rgba(212, 175, 55, 0.35);
+      border-right: 1px solid rgba(212, 175, 55, 0.35);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 0 6px 6px 0;
+      padding: 8px 12px;
+      margin-top: 2px;
+    }
+    .callout-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--terracotta-dark);
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .callout-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 0.8rem;
+      line-height: 1.42;
+      color: var(--ink);
+    }
+    .callout-list li {
+      margin-bottom: 2px;
+    }
+
+    /* Footer & Thai Page Number */
+    .page-footer {
+      margin-top: 6px;
+      padding-top: 5px;
+      border-top: 1px solid rgba(212, 175, 55, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+    .page-num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: rgba(26, 35, 58, 0.08);
+      color: var(--indigo);
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+
+    /* Interactive TOC Items */
+    .toc-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4.5px 8px;
+      border-radius: 5px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border-bottom: 1px dashed rgba(180, 148, 90, 0.35);
+      font-size: 0.82rem;
+    }
+    .toc-item:hover {
+      background: rgba(200, 90, 23, 0.12);
+      color: var(--terracotta-dark);
+      transform: translateX(3px);
+    }
+
+    /* Mobile Single-Page Responsive Mode */
+    @media (max-width: 859px) {
+      .book-viewport {
+        height: min(78vh, 640px);
+        min-height: 490px;
+        max-width: 460px;
+      }
+      .book-board, .paper-stack-left, .paper-stack-right {
+        display: none;
+      }
+      .sheet {
+        width: 100%;
+        left: 0;
+        right: 0;
+        transform-origin: center center;
+        transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      /* On mobile, we render single-page mode dynamically via JS class .mobile-single-mode */
+      .book.mobile-single-mode .sheet {
+        transform: none !important;
+        pointer-events: none;
+        opacity: 0;
+      }
+      .book.mobile-single-mode .sheet.mobile-active-sheet {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .book.mobile-single-mode .sheet.mobile-show-back .page-front {
+        display: none;
+      }
+      .book.mobile-single-mode .sheet.mobile-show-back .page-back {
+        transform: none;
+        display: flex;
+      }
+      .book.mobile-single-mode .sheet.mobile-show-front .page-back {
+        display: none;
+      }
+      .book.mobile-single-mode .sheet.mobile-show-front .page-front {
+        display: flex;
+      }
+      .page-face {
+        border-radius: 10px !important;
+        padding: 14px 16px 12px 16px;
+        box-shadow: 0 16px 36px rgba(0,0,0,0.45) !important;
+      }
+      .inner-frame {
+        padding: 10px 12px 8px 12px;
+      }
+      .chapter-title {
+        font-size: 1.1rem;
+      }
+      .page-body {
+        font-size: 0.81rem;
+        line-height: 1.48;
+        gap: 6px;
+      }
+      .callout-list {
+        font-size: 0.76rem;
+      }
+    }
+
+    /* Custom Range Slider */
+    input[type=range].gold-slider {
+      -webkit-appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type=range].gold-slider::-webkit-slider-runnable-track {
+      height: 5px;
+      background: rgba(212, 175, 55, 0.28);
+      border-radius: 999px;
+    }
+    input[type=range].gold-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 16px;
+      width: 16px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid #1A233A;
+      margin-top: -5.5px;
+      box-shadow: 0 0 8px rgba(212, 175, 55, 0.8);
+      transition: transform 0.15s ease;
+    }
+    input[type=range].gold-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    /* Spinning Mandala Subtle Animation on Cover */
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .mandala-spin {
+      animation: slowSpin 75s linear infinite;
+      transform-origin: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+
+  <!-- Top Header Bar -->
+  <header class="relative z-20 flex items-center justify-between px-4 sm:px-8 py-2.5 bg-[#111727]/90 border-b border-[#D4AF37]/30 backdrop-blur-md text-[#FDF8F0]">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-8 h-8 rounded-full border border-[#D4AF37] bg-[#1A233A] flex items-center justify-center shrink-0 shadow-inner">
+        <svg class="w-5 h-5 text-[#D4AF37]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="12" cy="12" r="9"/>
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>
+        </svg>
+      </div>
+      <div class="truncate">
+        <h1 class="text-sm sm:text-base font-bold text-[#E8CF78] truncate">ประวัติศาสตร์อินเดีย</h1>
+        <p class="text-[11px] text-slate-300 truncate hidden sm:block">จากอารยธรรมลุ่มแม่น้ำสินธุสู่ประเทศอินเดียในปัจจุบัน • โรงเรียนเวียงสระ</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <button onclick="goToPage(1)" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#1A233A] hover:bg-[#C85A17] text-[#FDF8F0] border border-[#D4AF37]/40 transition flex items-center gap-1.5" title="กลับหน้าปก">
+        <span>หน้าปก</span>
+      </button>
+      <button onclick="goToPage(3)" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#1A233A] hover:bg-[#C85A17] text-[#FDF8F0] border border-[#D4AF37]/40 transition flex items-center gap-1.5" title="ไปที่สารบัญ">
+        <svg class="w-3.5 h-3.5 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span>สารบัญ</span>
+      </button>
+      <button onclick="toggleFullscreen()" id="fsBtn" class="p-1.5 rounded-lg bg-[#1A233A] hover:bg-[#2C3A5E] text-[#E8CF78] border border-[#D4AF37]/40 transition" title="โหมดเต็มหน้าจอ">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main 3D Flipbook Stage -->
+  <main class="stage-wrapper" id="stageWrapper">
+    <div class="book-viewport">
+      <!-- Floating Side Navigation Arrows (Desktop) -->
+      <button onclick="prevPage()" id="sidePrevBtn" aria-label="หน้าก่อนหน้า" class="hidden md:flex absolute -left-5 lg:-left-12 z-30 w-10 h-10 rounded-full bg-[#1A233A]/90 hover:bg-[#C85A17] text-[#E8CF78] hover:text-white border border-[#D4AF37]/60 shadow-xl items-center justify-center transition transform hover:scale-110 disabled:opacity-30 disabled:pointer-events-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+
+      <div class="book is-cover-closed" id="flipbook">
+        <!-- Hardcover Boards & Paper Stack Edges -->
+        <div class="book-board book-board-left"></div>
+        <div class="book-board book-board-right"></div>
+        <div class="paper-stack-left"></div>
+        <div class="paper-stack-right"></div>
+
+        <!-- ==================== SHEET 1: Page 1 (Front) & Page 2 (Back) ==================== -->
+        <div class="sheet" data-sheet="0" style="z-index: 7;">
+          <!-- PAGE 1: COVER (หน้าปก) -->
+          <div class="page-face page-front cover-face" onclick="handleFaceClick(event, 'next')">
+            <div class="h-full border border-[#D4AF37]/60 rounded p-4 flex flex-col items-center justify-between text-center relative">
+              <!-- Top Decorative Arch & Mandala -->
+              <div class="w-full flex flex-col items-center">
+                <div class="text-[11px] tracking-[0.22em] text-[#E8CF78] uppercase font-semibold mb-1.5">E-BOOK ประวัติศาสตร์อารยธรรมโลก</div>
+                <div class="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center my-1">
+                  <svg class="w-full h-full text-[#D4AF37] mandala-spin" viewBox="0 0 120 120" fill="none">
+                    <circle cx="60" cy="60" r="56" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+                    <circle cx="60" cy="60" r="46" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="60" cy="60" r="32" stroke="#C85A17" stroke-width="2"/>
+                    <circle cx="60" cy="60" r="14" stroke="currentColor" stroke-width="1.5"/>
+                    <g stroke="currentColor" stroke-width="1">
+                      <path d="M60 4 L66 24 L60 18 L54 24 Z"/>
+                      <path d="M60 116 L66 96 L60 102 L54 96 Z"/>
+                      <path d="M4 60 L24 54 L18 60 L24 66 Z"/>
+                      <path d="M116 60 L96 54 L102 60 L96 66 Z"/>
+                      <path d="M20 20 L38 30 L30 30 L30 38 Z"/>
+                      <path d="M100 100 L82 90 L90 90 L90 82 Z"/>
+                      <path d="M100 20 L90 38 L90 30 L82 30 Z"/>
+                      <path d="M20 100 L30 82 L30 90 L38 90 Z"/>
+                    </g>
+                    <circle cx="60" cy="60" r="5" fill="#D4AF37"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Title Block -->
+              <div class="my-1 px-2">
+                <div class="inline-block px-3 py-0.5 rounded-full bg-[#C85A17]/30 border border-[#D4AF37]/50 text-[#E8CF78] text-xs mb-2">
+                  สารคดีเชิงประวัติศาสตร์และวัฒนธรรม
+                </div>
+                <h2
